@@ -54,6 +54,8 @@ async def run_investigation(claim: dict) -> AsyncGenerator[str, None]:
     yield _sse("status", {"claim_id": claim_id, "status": "investigating"})
 
     try:
+        current_node = ""
+
         async for event in compiled_main.astream_events(
             state,
             version="v2",
@@ -64,12 +66,14 @@ async def run_investigation(claim: dict) -> AsyncGenerator[str, None]:
             data = event.get("data", {})
 
             if kind == "on_chain_start":
+                if name.startswith("run_"):
+                    current_node = name
                 yield _sse("node_start", {"node": name})
             elif kind == "on_chain_end":
                 yield _sse("node_end", {"node": name})
             elif kind == "on_tool_start":
                 yield _sse("tool_start", {
-                    "node": data.get("langgraph_node", ""),
+                    "node": current_node,
                     "tool": name,
                     "input": _serialize(data.get("input", {})),
                 })
@@ -81,7 +85,7 @@ async def run_investigation(claim: dict) -> AsyncGenerator[str, None]:
                     except (json.JSONDecodeError, TypeError):
                         pass
                 yield _sse("tool_end", {
-                    "node": data.get("langgraph_node", ""),
+                    "node": current_node,
                     "tool": name,
                     "output": _serialize(output),
                 })
@@ -90,6 +94,16 @@ async def run_investigation(claim: dict) -> AsyncGenerator[str, None]:
                 if chunk:
                     content = getattr(chunk, "content", "") or ""
                     if content:
+                        if isinstance(content, list):
+                            text_parts = []
+                            for block in content:
+                                if isinstance(block, dict):
+                                    text_parts.append(block.get("text", ""))
+                                else:
+                                    text_parts.append(str(block))
+                            content = " ".join(text_parts)
+                        elif not isinstance(content, str):
+                            content = str(content)
                         yield _sse("llm_token", {"token": content})
 
         # --- After agent completes, persist final state to DB ---
