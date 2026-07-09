@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from backend.config import settings
 from backend.db.database import init_db
-from backend.routers import claims, dashboard, documents, investigation
+from backend.routers import claims, customers, dashboard, documents, investigation
 
 
 @asynccontextmanager
@@ -38,6 +38,7 @@ if settings.UPLOAD_DIR.exists():
 app.include_router(claims.router)
 app.include_router(investigation.router)
 app.include_router(documents.router)
+app.include_router(customers.router)
 app.include_router(dashboard.router)
 
 
