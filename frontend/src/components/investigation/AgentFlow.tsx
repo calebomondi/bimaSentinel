@@ -8,16 +8,17 @@ interface AgentFlowProps {
   onNodeClick: (name: string) => void
 }
 
-export default function AgentFlow({ state, activeNode, onNodeClick }: AgentFlowProps) {
-  const domainNodes = ["run_vehicle", "run_policy", "run_customer", "run_document", "run_police", "run_damage", "run_fraud"]
-  const pipelineNodes = ["run_risk_assessment", "run_recommendation", "run_communication"]
+const domainNodes = ["run_vehicle", "run_policy", "run_customer", "run_document", "run_police", "run_damage", "run_fraud"]
 
+const pipelineNodes = ["run_risk_assessment", "run_recommendation", "run_communication"]
+
+export default function AgentFlow({ state, activeNode, onNodeClick }: AgentFlowProps) {
   return (
-    <div className="flex flex-col items-center gap-2">
-      {/* Parallel domain agents */}
-      <div className="flex items-start gap-3">
+    <div className="flex flex-col items-center gap-1">
+      {/* Domain agents in a compact grid */}
+      <div className="grid grid-cols-4 gap-2">
         {domainNodes.map((name) => (
-          <div key={name} className="flex w-24 flex-col items-center">
+          <div key={name} className="flex flex-col items-center">
             <NodeCard
               node={state.nodes[name]}
               isActive={activeNode === name}
@@ -27,25 +28,26 @@ export default function AgentFlow({ state, activeNode, onNodeClick }: AgentFlowP
         ))}
       </div>
 
-      {/* Fan-in arrows */}
-      <div className="flex items-center gap-1 text-muted">
-        <GitFork size={14} className="rotate-180" />
+      {/* Fan-in arrow */}
+      <div className="flex items-center justify-center py-1 text-muted">
         <ArrowDown size={14} />
       </div>
+      <div className="flex items-center gap-1 text-muted">
+        <GitFork size={12} className="rotate-180" />
+        <span className="text-[10px]">Fan-in</span>
+      </div>
 
-      {/* Sequential pipeline */}
-      <div className="flex items-center gap-3">
+      {/* Pipeline nodes */}
+      <div className="flex items-center gap-2">
         {pipelineNodes.map((name, i) => (
-          <>
-            {i > 0 && <ArrowDown size={16} className="text-muted -ml-2 -mr-2" />}
-            <div key={name} className="flex w-32 flex-col items-center">
-              <NodeCard
-                node={state.nodes[name]}
-                isActive={activeNode === name}
-                onClick={() => onNodeClick(name)}
-              />
-            </div>
-          </>
+          <div key={name} className="flex items-center gap-2">
+            {i > 0 && <ArrowDown size={14} className="text-muted" />}
+            <NodeCard
+              node={state.nodes[name]}
+              isActive={activeNode === name}
+              onClick={() => onNodeClick(name)}
+            />
+          </div>
         ))}
       </div>
     </div>
