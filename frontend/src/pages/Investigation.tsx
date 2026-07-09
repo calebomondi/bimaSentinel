@@ -83,8 +83,9 @@ export default function Investigation() {
         </div>
       </div>
 
-      {/* Full-width Agent Flow */}
-      <div className="w-full">
+      {/* Main content (always visible) */}
+      <div className="w-full space-y-4">
+        {/* Agent Flow Graph */}
         <div className="rounded-lg border border-border bg-surface p-5">
           <h2 className="mb-4 font-display text-base font-semibold text-primary">Agent Investigation</h2>
           <AgentFlow state={state} activeNode={activeNode} onNodeClick={setActiveNode} />
@@ -96,30 +97,36 @@ export default function Investigation() {
           )}
         </div>
 
+        {/* LLM Streaming — always visible during investigation */}
+        <LLMStreamPanel tokens={state.llmTokens} />
+
+        {/* Recommendation — shown when streaming is complete */}
+        {claim && isComplete && (
+          <RecommendationCard
+            claim={claim}
+            onDecided={() => getClaim(id!).then(setClaim)}
+          />
+        )}
+
         {/* SMS Preview */}
         {claim && (
-          <div className="mt-4">
-            <SMSPreview
-              smsBody={claim.sms_body || state.nodes.run_communication?.toolCalls
-                .find((t) => t.tool === "generate_sms")?.output?.slice(0, 300) || ""}
-              sendSms={claim.send_sms ?? false}
-              phone={claim.customer_phone || ""}
-            />
-          </div>
+          <SMSPreview
+            smsBody={claim.sms_body || state.nodes.run_communication?.toolCalls
+              .find((t) => t.tool === "generate_sms")?.output?.slice(0, 300) || ""}
+            sendSms={claim.send_sms ?? false}
+            phone={claim.customer_phone || ""}
+          />
         )}
       </div>
 
-      {/* Overlay drawer */}
+      {/* Overlay drawer — only for node-specific tool call inspection */}
       {selectedNode && (
         <>
-          {/* Backdrop */}
           <div
             className="fixed inset-0 z-40 bg-black/10"
             onClick={() => setActiveNode(null)}
           />
-          {/* Drawer panel */}
           <div className="fixed right-0 top-16 z-50 flex h-[calc(100vh-4rem)] w-[440px] animate-slide-in flex-col border-l border-border bg-surface shadow-xl">
-            {/* Drawer header */}
             <div className="flex items-center justify-between border-b border-border px-6 py-4">
               <h3 className="font-display text-sm font-semibold text-primary">
                 {selectedNode.name
@@ -136,17 +143,8 @@ export default function Investigation() {
                 <X size={16} />
               </button>
             </div>
-
-            {/* Drawer content */}
             <div className="flex-1 space-y-4 overflow-y-auto p-6">
               <ToolCallPanel node={selectedNode} />
-              <LLMStreamPanel tokens={state.llmTokens} />
-              {claim && isComplete && (
-                <RecommendationCard
-                  claim={claim}
-                  onDecided={() => getClaim(id!).then(setClaim)}
-                />
-              )}
             </div>
           </div>
         </>
