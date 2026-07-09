@@ -6,7 +6,7 @@ from langgraph.graph import StateGraph, START, END
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 from langgraph.prebuilt import ToolNode
 
-from graph.llm import llm, GOOGLE_MODELS, GROQ_MODELS
+from graph.llm import llm, GOOGLE_MODELS, GROQ_MODELS, QWEN_MODELS
 from graph.customer.state import CustomerOutputState
 from graph.customer.tools import (
     lookup_customer,
@@ -316,7 +316,7 @@ def parse_output(state: CustomerHistoryState) -> dict:
     summary_prompt = "\n".join(lines)
 
     summary_text = ""
-    for provider, models in [("groq", GROQ_MODELS), ("gemini", GOOGLE_MODELS)]:
+    for provider, models in [ ("groq", GROQ_MODELS), ("gemini", GOOGLE_MODELS)]:
         for model in models:
             try:
                 _llm = llm(provider, model=model)
