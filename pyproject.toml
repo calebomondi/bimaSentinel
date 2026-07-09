@@ -24,4 +24,5 @@ dependencies = [
     "aiosqlite>=0.20.0",
     "python-multipart>=0.0.12",
     "aiofiles>=24.1.0",
+    "langchain-qwq>=0.3.5",
 ]
