@@ -1,0 +1,98 @@
+[
+  {
+    "registration_number": "KCA 001A",
+    "transfers": [
+      {"owner_id": "CUS-001", "owner_name": "James Mwangi", "transfer_date": "2022-03-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCA 002B",
+    "transfers": [
+      {"owner_id": "CUS-002", "owner_name": "Grace Wanjiku", "transfer_date": "2021-08-15", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCA 003C",
+    "transfers": [
+      {"owner_id": "OWN-003A", "owner_name": "Peter Kamau", "transfer_date": "2023-01-10", "transfer_reason": "New purchase"},
+      {"owner_id": "CUS-003", "owner_name": "Alice Nyambura", "transfer_date": "2025-02-28", "transfer_reason": "Used car sale"}
+    ]
+  },
+  {
+    "registration_number": "KBZ 100D",
+    "transfers": [
+      {"owner_id": "CUS-001", "owner_name": "James Mwangi", "transfer_date": "2020-11-20", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCC 200E",
+    "transfers": [
+      {"owner_id": "OWN-005A", "owner_name": "John Kiprop", "transfer_date": "2019-06-01", "transfer_reason": "New purchase"},
+      {"owner_id": "OWN-005B", "owner_name": "Faith Akinyi", "transfer_date": "2021-02-15", "transfer_reason": "Used car sale"},
+      {"owner_id": "OWN-005C", "owner_name": "Samuel Ochieng", "transfer_date": "2023-08-20", "transfer_reason": "Used car sale"},
+      {"owner_id": "CUS-004", "owner_name": "Beatrice Chebet", "transfer_date": "2025-01-05", "transfer_reason": "Used car sale"}
+    ]
+  },
+  {
+    "registration_number": "KBA 300F",
+    "transfers": [
+      {"owner_id": "OWN-006A", "owner_name": "Daniel Mutua", "transfer_date": "2021-05-10", "transfer_reason": "New purchase"},
+      {"owner_id": "CUS-005", "owner_name": "Catherine Wambui", "transfer_date": "2023-11-01", "transfer_reason": "Used car sale"}
+    ]
+  },
+  {
+    "registration_number": "KCB 400G",
+    "transfers": [
+      {"owner_id": "CUS-006", "owner_name": "David Kiprono", "transfer_date": "2022-04-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KAA 500H",
+    "transfers": [
+      {"owner_id": "CUS-007", "owner_name": "Esther Nyambura", "transfer_date": "2018-09-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCA 600J",
+    "transfers": [
+      {"owner_id": "CUS-008", "owner_name": "Fredrick Odhiambo", "transfer_date": "2020-04-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCC 700K",
+    "transfers": [
+      {"owner_id": "CUS-009", "owner_name": "George Kamau", "transfer_date": "2023-03-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KBA 800L",
+    "transfers": [
+      {"owner_id": "CUS-010", "owner_name": "Hellen Wanjira", "transfer_date": "2021-07-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCB 900M",
+    "transfers": [
+      {"owner_id": "CUS-011", "owner_name": "Ian Kipkorir", "transfer_date": "2022-05-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KAA 111N",
+    "transfers": [
+      {"owner_id": "CUS-012", "owner_name": "Janet Akinyi", "transfer_date": "2019-10-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCA 222P",
+    "transfers": [
+      {"owner_id": "CUS-013", "owner_name": "Kevin Mbuvi", "transfer_date": "2023-05-01", "transfer_reason": "New purchase"}
+    ]
+  },
+  {
+    "registration_number": "KCC 333Q",
+    "transfers": [
+      {"owner_id": "OWN-015A", "owner_name": "Laura Nekesa", "transfer_date": "2021-09-01", "transfer_reason": "New purchase"},
+      {"owner_id": "CUS-014", "owner_name": "Michael Omondi", "transfer_date": "2024-01-15", "transfer_reason": "Auction sale"}
+    ]
+  }
+]

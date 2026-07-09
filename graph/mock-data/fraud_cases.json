@@ -1,0 +1,7 @@
+[
+  {"case_id": "FRD-001", "entity_id": "CUS-015", "entity_type": "Customer", "reason": "Multiple claims for same vehicle across insurers", "case_date": "2025-03-15", "status": "Confirmed", "created_by": "Fraud Investigations Unit"},
+  {"case_id": "FRD-002", "entity_id": "KCC 333Q", "entity_type": "Vehicle", "reason": "Vehicle involved in staged accident ring", "case_date": "2025-04-20", "status": "Under Investigation", "created_by": "Fraud Investigations Unit"},
+  {"case_id": "FRD-003", "entity_id": "CUS-003", "entity_type": "Customer", "reason": "Claim history inconsistent with income profile", "case_date": "2025-05-10", "status": "Confirmed", "created_by": "Fraud Analytics"},
+  {"case_id": "FRD-004", "entity_id": "POL-006", "entity_type": "Policy", "reason": "Policy taken out 5 days before accident claim", "case_date": "2025-06-01", "status": "Suspected", "created_by": "Underwriting"},
+  {"case_id": "FRD-005", "entity_id": "GRG-004", "entity_type": "Garage", "reason": "Garage linked to inflated repair estimates", "case_date": "2025-02-28", "status": "Confirmed", "created_by": "Fraud Investigations Unit"}
+]

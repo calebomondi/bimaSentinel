@@ -1,0 +1,16 @@
+[
+  {
+    "vin": "1FTER4FH0PLC12345",
+    "registration_number": "KCA 003C",
+    "reason": "Vehicle previously declared salvage, repaired and resold without disclosure",
+    "listed_date": "2024-12-01",
+    "listed_by": "Fraud Investigations Unit"
+  },
+  {
+    "vin": "WBACW21060L123456",
+    "registration_number": "KCC 333Q",
+    "reason": "Total loss write-off resold without disclosure",
+    "listed_date": "2024-10-15",
+    "listed_by": "Fraud Investigations Unit"
+  }
+]

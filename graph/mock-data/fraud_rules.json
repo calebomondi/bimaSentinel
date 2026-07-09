@@ -1,0 +1,12 @@
+[
+  {"rule_id": "FR-001", "name": "Claim filed near policy inception", "description": "Claim filed within 30 days of policy start", "severity": "HIGH", "weight": 30},
+  {"rule_id": "FR-002", "name": "Multiple claims same period", "description": "More than 2 claims in 12 months", "severity": "HIGH", "weight": 25},
+  {"rule_id": "FR-003", "name": "Vehicle stolen shortly after cover", "description": "Theft claim within 60 days of policy", "severity": "CRITICAL", "weight": 40},
+  {"rule_id": "FR-004", "name": "Claim amount anomaly", "description": "Claim amount significantly exceeds market value", "severity": "HIGH", "weight": 25},
+  {"rule_id": "FR-005", "name": "Recent ownership change", "description": "Vehicle transferred < 30 days before claim", "severity": "MEDIUM", "weight": 20},
+  {"rule_id": "FR-006", "name": "Witness inconsistency", "description": "Witness accounts contradict physical evidence", "severity": "MEDIUM", "weight": 15},
+  {"rule_id": "FR-007", "name": "Garage linked to fraud", "description": "Assigned garage has fraud history", "severity": "HIGH", "weight": 30},
+  {"rule_id": "FR-008", "name": "Customer known to fraud unit", "description": "Customer previously investigated for fraud", "severity": "CRITICAL", "weight": 40},
+  {"rule_id": "FR-009", "name": "Vehicle previously written off", "description": "Vehicle declared write-off and resold", "severity": "HIGH", "weight": 35},
+  {"rule_id": "FR-010", "name": "Overnight accident", "description": "Single vehicle accident at night with no witnesses", "severity": "LOW", "weight": 10}
+]

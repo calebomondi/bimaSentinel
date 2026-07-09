@@ -1,0 +1,17 @@
+[
+  {"policy_number": "POL-001", "registration_number": "KCA 001A"},
+  {"policy_number": "POL-002", "registration_number": "KCA 002B"},
+  {"policy_number": "POL-003", "registration_number": "KCA 003C"},
+  {"policy_number": "POL-004", "registration_number": "KBZ 100D"},
+  {"policy_number": "POL-005", "registration_number": "KCC 200E"},
+  {"policy_number": "POL-006", "registration_number": "KBA 300F"},
+  {"policy_number": "POL-007", "registration_number": "KCB 400G"},
+  {"policy_number": "POL-008", "registration_number": "KAA 500H"},
+  {"policy_number": "POL-009", "registration_number": "KCA 600J"},
+  {"policy_number": "POL-010", "registration_number": "KCC 700K"},
+  {"policy_number": "POL-011", "registration_number": "KBA 800L"},
+  {"policy_number": "POL-012", "registration_number": "KCB 900M"},
+  {"policy_number": "POL-013", "registration_number": "KAA 111N"},
+  {"policy_number": "POL-014", "registration_number": "KCA 222P"},
+  {"policy_number": "POL-015", "registration_number": "KCC 333Q"}
+]

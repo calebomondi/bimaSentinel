@@ -1,0 +1,12 @@
+[
+  {
+    "registration_number": "KBZ 100D",
+    "reported_stolen": true,
+    "date_reported": "2026-05-20",
+    "police_station": "Kilimani Police Station",
+    "ob_number": "OB/26/2026",
+    "officer": "Inspector James Kiprop",
+    "recovered": false,
+    "recovery_date": null
+  }
+]

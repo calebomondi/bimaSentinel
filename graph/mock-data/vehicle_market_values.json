@@ -1,0 +1,17 @@
+[
+  {"make": "Toyota", "model": "Camry", "year": 2022, "original_value": 3800000, "current_value": 3200000, "depreciation_rate": 0.08},
+  {"make": "Honda", "model": "Civic", "year": 2021, "original_value": 3200000, "current_value": 2800000, "depreciation_rate": 0.10},
+  {"make": "Ford", "model": "Ranger", "year": 2023, "original_value": 5200000, "current_value": 4500000, "depreciation_rate": 0.07},
+  {"make": "Toyota", "model": "Land Cruiser", "year": 2020, "original_value": 10000000, "current_value": 8500000, "depreciation_rate": 0.06},
+  {"make": "Nissan", "model": "Note", "year": 2019, "original_value": 1800000, "current_value": 1200000, "depreciation_rate": 0.12},
+  {"make": "Subaru", "model": "Impreza", "year": 2021, "original_value": 3000000, "current_value": 2400000, "depreciation_rate": 0.10},
+  {"make": "Mercedes-Benz", "model": "C200", "year": 2022, "original_value": 7800000, "current_value": 6500000, "depreciation_rate": 0.09},
+  {"make": "Toyota", "model": "Vitz", "year": 2018, "original_value": 1200000, "current_value": 850000, "depreciation_rate": 0.12},
+  {"make": "Mitsubishi", "model": "L200", "year": 2020, "original_value": 4200000, "current_value": 3500000, "depreciation_rate": 0.08},
+  {"make": "Volkswagen", "model": "Polo", "year": 2023, "original_value": 3200000, "current_value": 2700000, "depreciation_rate": 0.08},
+  {"make": "Toyota", "model": "Hilux", "year": 2021, "original_value": 5000000, "current_value": 4200000, "depreciation_rate": 0.07},
+  {"make": "Mazda", "model": "CX-5", "year": 2022, "original_value": 5600000, "current_value": 4800000, "depreciation_rate": 0.08},
+  {"make": "Suzuki", "model": "Swift", "year": 2019, "original_value": 1700000, "current_value": 1300000, "depreciation_rate": 0.10},
+  {"make": "Isuzu", "model": "D-Max", "year": 2023, "original_value": 6000000, "current_value": 5200000, "depreciation_rate": 0.07},
+  {"make": "BMW", "model": "X5", "year": 2021, "original_value": 9000000, "current_value": 7200000, "depreciation_rate": 0.10}
+]

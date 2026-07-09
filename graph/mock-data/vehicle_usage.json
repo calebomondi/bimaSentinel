@@ -1,0 +1,17 @@
+[
+  {"registration_number": "KCA 001A", "usage_type": "Private", "declaration_date": "2022-03-01"},
+  {"registration_number": "KCA 002B", "usage_type": "Private", "declaration_date": "2021-08-15"},
+  {"registration_number": "KCA 003C", "usage_type": "Private", "declaration_date": "2023-01-10"},
+  {"registration_number": "KBZ 100D", "usage_type": "Private", "declaration_date": "2020-11-20"},
+  {"registration_number": "KCC 200E", "usage_type": "Private", "declaration_date": "2019-06-01"},
+  {"registration_number": "KBA 300F", "usage_type": "Ride Hailing", "declaration_date": "2023-11-01"},
+  {"registration_number": "KCB 400G", "usage_type": "Private", "declaration_date": "2022-04-01"},
+  {"registration_number": "KAA 500H", "usage_type": "Private", "declaration_date": "2018-09-01"},
+  {"registration_number": "KCA 600J", "usage_type": "Commercial", "declaration_date": "2020-04-01"},
+  {"registration_number": "KCC 700K", "usage_type": "Private", "declaration_date": "2023-03-01"},
+  {"registration_number": "KBA 800L", "usage_type": "Commercial", "declaration_date": "2021-07-01"},
+  {"registration_number": "KCB 900M", "usage_type": "Private", "declaration_date": "2022-05-01"},
+  {"registration_number": "KAA 111N", "usage_type": "Private", "declaration_date": "2019-10-01"},
+  {"registration_number": "KCA 222P", "usage_type": "Commercial", "declaration_date": "2023-05-01"},
+  {"registration_number": "KCC 333Q", "usage_type": "Private", "declaration_date": "2021-09-01"}
+]

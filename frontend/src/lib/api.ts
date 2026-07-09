@@ -1,0 +1,66 @@
+import type { ClaimCreate, ClaimResponse, ClaimSummary, DecisionBody } from "@/types/claim"
+
+const BASE = "/api"
+
+async function request<T>(url: string, options?: RequestInit): Promise<T> {
+  const res = await fetch(`${BASE}${url}`, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  })
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: res.statusText }))
+    throw new Error(err.detail || `HTTP ${res.status}`)
+  }
+  return res.json()
+}
+
+export function createClaim(data: ClaimCreate): Promise<ClaimResponse> {
+  return request("/claims", {
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+export function getClaim(id: string): Promise<ClaimResponse> {
+  return request(`/claims/${id}`)
+}
+
+export function listClaims(): Promise<ClaimResponse[]> {
+  return request("/claims")
+}
+
+export function startInvestigation(claimId: string): Promise<{ claim_id: string; status: string }> {
+  return request(`/claims/${claimId}/investigate`, { method: "POST" })
+}
+
+export function makeDecision(claimId: string, data: DecisionBody): Promise<{ claim_id: string; status: string; decision: string }> {
+  return request(`/dashboard/claims/${claimId}/decision`, {
+    method: "POST",
+    body: JSON.stringify(data),
+  })
+}
+
+export function dashboardClaims(): Promise<ClaimSummary[]> {
+  return request("/dashboard/claims")
+}
+
+export function uploadDocument(claimId: string, file: File, docType: string): Promise<{ id: string; claim_id: string; filename: string }> {
+  const form = new FormData()
+  form.append("file", file)
+  if (docType) form.append("doc_type", docType)
+  return fetch(`${BASE}/claims/${claimId}/documents`, {
+    method: "POST",
+    body: form,
+  }).then((r) => {
+    if (!r.ok) throw new Error(`Upload failed: ${r.statusText}`)
+    return r.json()
+  })
+}
+
+export function listDocuments(claimId: string): Promise<Array<{ id: string; claim_id: string; filename: string; doc_type: string; uploaded_at: string }>> {
+  return request(`/claims/${claimId}/documents`)
+}
+
+export function getInvestigationStreamUrl(claimId: string): string {
+  return `${BASE}/claims/${claimId}/stream`
+}

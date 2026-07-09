@@ -1,0 +1,65 @@
+[
+  {
+    "accident_id": "ACC-001",
+    "registration_number": "KCA 002B",
+    "accident_date": "2024-03-15",
+    "severity": "Minor",
+    "description": "Rear-ended at traffic light",
+    "fatalities": false,
+    "police_attended": true
+  },
+  {
+    "accident_id": "ACC-002",
+    "registration_number": "KCA 003C",
+    "accident_date": "2024-08-22",
+    "severity": "Major",
+    "description": "Vehicle overturned after avoiding obstacle",
+    "fatalities": false,
+    "police_attended": true
+  },
+  {
+    "accident_id": "ACC-003",
+    "registration_number": "KBA 300F",
+    "accident_date": "2023-06-05",
+    "severity": "Minor",
+    "description": "Bumper-to-bumper rear collision",
+    "fatalities": false,
+    "police_attended": false
+  },
+  {
+    "accident_id": "ACC-004",
+    "registration_number": "KBA 300F",
+    "accident_date": "2024-11-30",
+    "severity": "Moderate",
+    "description": "Side collision at roundabout",
+    "fatalities": false,
+    "police_attended": true
+  },
+  {
+    "accident_id": "ACC-005",
+    "registration_number": "KCA 600J",
+    "accident_date": "2024-09-01",
+    "severity": "Moderate",
+    "description": "Rear collision on Thika Road",
+    "fatalities": false,
+    "police_attended": true
+  },
+  {
+    "accident_id": "ACC-006",
+    "registration_number": "KBA 800L",
+    "accident_date": "2025-03-19",
+    "severity": "Minor",
+    "description": "Side-swipe in parking lot",
+    "fatalities": false,
+    "police_attended": false
+  },
+  {
+    "accident_id": "ACC-007",
+    "registration_number": "KCC 333Q",
+    "accident_date": "2024-07-14",
+    "severity": "Major",
+    "description": "High-speed collision with barrier",
+    "fatalities": true,
+    "police_attended": true
+  }
+]

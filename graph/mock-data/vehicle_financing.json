@@ -1,0 +1,90 @@
+[
+  {
+    "registration_number": "KCA 002B",
+    "financing_type": "Loan",
+    "lender": "KCB Bank Kenya",
+    "loan_amount": 2000000,
+    "outstanding_balance": 850000,
+    "start_date": "2023-01-15",
+    "end_date": "2028-01-15",
+    "monthly_payment": 42000,
+    "status": "Active"
+  },
+  {
+    "registration_number": "KBZ 100D",
+    "financing_type": "Loan",
+    "lender": "Cooperative Bank",
+    "loan_amount": 6000000,
+    "outstanding_balance": 3200000,
+    "start_date": "2021-06-01",
+    "end_date": "2027-06-01",
+    "monthly_payment": 98000,
+    "status": "Active"
+  },
+  {
+    "registration_number": "KBA 300F",
+    "financing_type": "Loan",
+    "lender": "NCBA Bank",
+    "loan_amount": 1800000,
+    "outstanding_balance": 620000,
+    "start_date": "2022-03-01",
+    "end_date": "2027-03-01",
+    "monthly_payment": 35000,
+    "status": "Active"
+  },
+  {
+    "registration_number": "KCB 400G",
+    "financing_type": "Lease",
+    "lender": "CFC Stanbic Leasing",
+    "loan_amount": 5500000,
+    "outstanding_balance": 3800000,
+    "start_date": "2023-07-01",
+    "end_date": "2028-07-01",
+    "monthly_payment": 95000,
+    "status": "Active"
+  },
+  {
+    "registration_number": "KCA 600J",
+    "financing_type": "Hire Purchase",
+    "lender": "Barclays Bank Kenya",
+    "loan_amount": 3000000,
+    "outstanding_balance": 1100000,
+    "start_date": "2022-05-01",
+    "end_date": "2027-05-01",
+    "monthly_payment": 58000,
+    "status": "Active"
+  },
+  {
+    "registration_number": "KCC 700K",
+    "financing_type": "Loan",
+    "lender": "KCB Bank Kenya",
+    "loan_amount": 2200000,
+    "outstanding_balance": 1950000,
+    "start_date": "2024-01-01",
+    "end_date": "2029-01-01",
+    "monthly_payment": 45000,
+    "status": "Active"
+  },
+  {
+    "registration_number": "KCA 222P",
+    "financing_type": "Hire Purchase",
+    "lender": "DTB Kenya",
+    "loan_amount": 4500000,
+    "outstanding_balance": 3800000,
+    "start_date": "2024-06-01",
+    "end_date": "2029-06-01",
+    "monthly_payment": 82000,
+    "status": "Active"
+  },
+  {
+    "registration_number": "KCC 333Q",
+    "financing_type": "Loan",
+    "lender": "Standard Chartered Kenya",
+    "loan_amount": 5500000,
+    "outstanding_balance": 4100000,
+    "start_date": "2022-08-01",
+    "end_date": "2028-08-01",
+    "monthly_payment": 92000,
+    "status": "Active"
+  }
+]

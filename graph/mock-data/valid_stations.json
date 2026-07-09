@@ -1,0 +1,7 @@
+[
+  {"station_code": "CP-01", "name": "Central Police Station, Nairobi"},
+  {"station_code": "IP-02", "name": "Industrial Area Police Station"},
+  {"station_code": "KP-03", "name": "Kilimani Police Station"},
+  {"station_code": "BP-04", "name": "Buruburu Police Station"},
+  {"station_code": "WP-05", "name": "Westlands Police Station"}
+]

@@ -1,0 +1,9 @@
+pydantic
+httpx
+langgraph
+langchain-google-genai
+langchain-groq
+langchain
+python-dotenv
+langchain_community
+ipykernel

@@ -1,0 +1,8 @@
+[
+  {"make": "Toyota", "model": "Land Cruiser", "risk_category": "Theft Target", "notes": "Consistently among top 5 most stolen vehicles in Kenya"},
+  {"make": "Toyota", "model": "Hilux", "risk_category": "Theft Target", "notes": "High demand for parts, frequently targeted"},
+  {"make": "Subaru", "model": "Impreza", "risk_category": "Theft Target", "notes": "Popular model with high theft rate in urban areas"},
+  {"make": "Mercedes-Benz", "model": "C200", "risk_category": "Carjacking Risk", "notes": "Targeted for carjacking in Nairobi"},
+  {"make": "BMW", "model": "X5", "risk_category": "Theft Target", "notes": "Luxury SUV frequently stolen for export"},
+  {"make": "Ford", "model": "Ranger", "risk_category": "Theft Target", "notes": "Popular pickup often stolen in rural areas"}
+]

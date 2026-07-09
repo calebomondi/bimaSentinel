@@ -1,0 +1,32 @@
+[
+  {
+    "doc_type": "National ID",
+    "valid_prefixes": ["ID-"],
+    "expected_fields": ["id_number", "full_name", "date_of_birth", "photo"],
+    "max_age_days": null
+  },
+  {
+    "doc_type": "Police Abstract",
+    "valid_prefixes": ["OB-"],
+    "expected_fields": ["ob_number", "incident_date", "station", "officer_name", "officer_badge", "findings"],
+    "max_age_days": 90
+  },
+  {
+    "doc_type": "P50 Form",
+    "valid_prefixes": ["P50-"],
+    "expected_fields": ["form_number", "claimant_name", "policy_number", "incident_details", "declaration"],
+    "max_age_days": 30
+  },
+  {
+    "doc_type": "KRA PIN Certificate",
+    "valid_prefixes": ["PIN-"],
+    "expected_fields": ["pin", "full_name", "status"],
+    "max_age_days": null
+  },
+  {
+    "doc_type": "Driving License",
+    "valid_prefixes": ["DL-"],
+    "expected_fields": ["license_number", "class", "expiry_date", "full_name"],
+    "max_age_days": null
+  }
+]

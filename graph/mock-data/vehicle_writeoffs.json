@@ -1,0 +1,22 @@
+[
+  {
+    "registration_number": "KCA 003C",
+    "writeoff_type": "Salvage",
+    "writeoff_date": "2024-09-15",
+    "declared_by": "Insurance Appraiser",
+    "description": "Vehicle declared salvage after rollover. Repaired and re-registered.",
+    "salvage_value": 1500000,
+    "repair_cost": 2100000,
+    "was_repaired": true
+  },
+  {
+    "registration_number": "KCC 333Q",
+    "writeoff_type": "Total Loss",
+    "writeoff_date": "2024-08-10",
+    "declared_by": "Insurance Appraiser",
+    "description": "High-speed collision resulted in structural damage. Declared total loss.",
+    "salvage_value": 1800000,
+    "repair_cost": 5500000,
+    "was_repaired": false
+  }
+]

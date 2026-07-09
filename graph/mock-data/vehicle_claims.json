@@ -1,0 +1,92 @@
+[
+  {
+    "claim_id": "VCL-001",
+    "registration_number": "KCA 002B",
+    "claim_type": "Collision",
+    "claim_date": "2024-03-15",
+    "claim_amount": 180000,
+    "claim_outcome": "Paid",
+    "description": "Rear-ended at intersection"
+  },
+  {
+    "claim_id": "VCL-002",
+    "registration_number": "KCA 002B",
+    "claim_type": "Theft of accessories",
+    "claim_date": "2025-01-10",
+    "claim_amount": 45000,
+    "claim_outcome": "Paid",
+    "description": "Side mirrors stolen"
+  },
+  {
+    "claim_id": "VCL-003",
+    "registration_number": "KCA 003C",
+    "claim_type": "Collision",
+    "claim_date": "2024-08-22",
+    "claim_amount": 2800000,
+    "claim_outcome": "Settled",
+    "description": "Rollover accident, vehicle written off"
+  },
+  {
+    "claim_id": "VCL-004",
+    "registration_number": "KBA 300F",
+    "claim_type": "Collision",
+    "claim_date": "2023-06-05",
+    "claim_amount": 120000,
+    "claim_outcome": "Paid",
+    "description": "Minor bumper damage"
+  },
+  {
+    "claim_id": "VCL-005",
+    "registration_number": "KBA 300F",
+    "claim_type": "Windscreen",
+    "claim_date": "2024-02-18",
+    "claim_amount": 35000,
+    "claim_outcome": "Paid",
+    "description": "Cracked windscreen from debris"
+  },
+  {
+    "claim_id": "VCL-006",
+    "registration_number": "KBA 300F",
+    "claim_type": "Collision",
+    "claim_date": "2024-11-30",
+    "claim_amount": 450000,
+    "claim_outcome": "Pending",
+    "description": "Side collision at roundabout"
+  },
+  {
+    "claim_id": "VCL-007",
+    "registration_number": "KBA 300F",
+    "claim_type": "Fire",
+    "claim_date": "2025-05-12",
+    "claim_amount": 750000,
+    "claim_outcome": "Under investigation",
+    "description": "Engine compartment fire"
+  },
+  {
+    "claim_id": "VCL-008",
+    "registration_number": "KCA 600J",
+    "claim_type": "Collision",
+    "claim_date": "2024-09-01",
+    "claim_amount": 350000,
+    "claim_outcome": "Paid",
+    "description": "Rear collision at highway"
+  },
+  {
+    "claim_id": "VCL-009",
+    "registration_number": "KBA 800L",
+    "claim_type": "Theft",
+    "claim_date": "2025-03-20",
+    "claim_amount": 4200000,
+    "claim_outcome": "Under investigation",
+    "description": "Vehicle stolen from parking lot"
+  },
+  {
+    "claim_id": "VCL-010",
+    "registration_number": "KCC 333Q",
+    "claim_type": "Collision",
+    "claim_date": "2024-07-14",
+    "claim_amount": 5200000,
+    "claim_outcome": "Settled",
+    "description": "High-speed collision, written off"
+  }
+]

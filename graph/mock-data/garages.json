@@ -1,0 +1,7 @@
+[
+  {"garage_id": "GRG-001", "name": "Toyota Kenya Auto Garage", "location": "Nairobi Industrial Area", "accreditation": "Manufacturer Approved", "rating": 4.5},
+  {"garage_id": "GRG-002", "name": "Mombai Motors", "location": "Nairobi CBD", "accreditation": "Insurance Approved", "rating": 4.0},
+  {"garage_id": "GRG-003", "name": "Kenya Vehicle Assessors", "location": "Nairobi, Kilimani", "accreditation": "Independent", "rating": 4.2},
+  {"garage_id": "GRG-004", "name": "AutoXpress Limited", "location": "Nairobi, Westlands", "accreditation": "Insurance Approved", "rating": 3.8},
+  {"garage_id": "GRG-005", "name": "Total Kenya Auto Services", "location": "Mombasa Road", "accreditation": "Manufacturer Approved", "rating": 4.3}
+]

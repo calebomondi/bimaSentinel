@@ -1,0 +1,37 @@
+{
+  "templates": [
+    {
+      "channel": "email",
+      "type": "approval",
+      "subject": "Claim #{claim_id} — Approved",
+      "body_template": "Dear {customer_name},\n\nWe are pleased to inform you that your claim {claim_id} has been approved.\n\nSettlement Amount: KES {settlement_amount:,.0f}\n\nConditions: {conditions}\n\nEstimated disbursement: Within 5 working days.\n\nRegards,\nBimaSentinel Claims Team"
+    },
+    {
+      "channel": "email",
+      "type": "rejection",
+      "subject": "Claim #{claim_id} — Status Update",
+      "body_template": "Dear {customer_name},\n\nAfter careful review, we regret to inform you that your claim {claim_id} could not be approved at this time.\n\nReason: {rationale}\n\nNext steps: {actions}\n\nYou may contact our support team for further clarification.\n\nRegards,\nBimaSentinel Claims Team"
+    },
+    {
+      "channel": "email",
+      "type": "manual_review",
+      "subject": "Claim #{claim_id} — Additional Review Required",
+      "body_template": "Dear {customer_name},\n\nYour claim {claim_id} has been flagged for additional review.\n\nRequired actions: {actions}\n\nWe will contact you once the review is complete.\n\nRegards,\nBimaSentinel Claims Team"
+    },
+    {
+      "channel": "sms",
+      "type": "approval",
+      "body_template": "BimaSentinel: Claim {claim_id} APPROVED. KES {settlement_amount:,.0f} to be disbursed within 5 days."
+    },
+    {
+      "channel": "sms",
+      "type": "rejection",
+      "body_template": "BimaSentinel: Claim {claim_id} could not be approved. Contact support for details."
+    },
+    {
+      "channel": "sms",
+      "type": "manual_review",
+      "body_template": "BimaSentinel: Claim {claim_id} requires additional review. We will update you soon."
+    }
+  ]
+}
