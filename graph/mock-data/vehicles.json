@@ -223,5 +223,20 @@
     "current_market_value": 7200000,
     "owner_id": "CUS-014",
     "policy_number": "POL-015"
+  },
+  {
+    "registration_number": "KDK 575B",
+    "vin": "WBACW21060L123456",
+    "make": "Demio",
+    "model": "3",
+    "manufacture_year": 2021,
+    "body_type": "Saloon",
+    "fuel_type": "Petrol",
+    "transmission": "Automatic",
+    "engine_cc": 1500,
+    "colour": "Black",
+    "current_market_value": 1200000,
+    "owner_id": "CUS-016",
+    "policy_number": "POL-016"
   }
 ]

@@ -313,5 +313,27 @@
     "customer_since": "2022-04-01",
     "total_premium_paid": 280000,
     "kyc_verified": true
+  },
+
+  {
+    "customer_id": "CUS-016",
+    "full_name": "WILLIAM DENZEL OTIENO",
+    "id_number": "ID-41564523",
+    "phone": "+254795988390",
+    "email": "william.otieno@email.com",
+    "address": "999 Thika Road, Nairobi",
+    "date_of_birth": "1986-07-14",
+    "occupation": "Developer",
+    "license_number": "DL-24363543",
+    "license_class": "B",
+    "license_issue_date": "2020-05-10",
+    "license_expiry_date": "2027-05-09",
+    "claim_count_total": 1,
+    "fraud_flag": false,
+    "fraud_flag_reason": "",
+    "payment_defaults": 0,
+    "customer_since": "2022-04-01",
+    "total_premium_paid": 280000,
+    "kyc_verified": true
   }
 ]

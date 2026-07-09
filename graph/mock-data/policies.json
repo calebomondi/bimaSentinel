@@ -253,5 +253,22 @@
     "coverage_limits": {"third_party": 5000000},
     "exclusions": ["Intentional damage", "War and terrorism", "Driving under influence", "Own damage", "Theft", "Fire"],
     "excess_amount": 0
+  },
+  {
+    "policy_number": "POL-016",
+    "policy_type": "Comprehensive",
+    "insurance_company": "Pioneer Insurance",
+    "policy_holder_id": "CUS-016",
+    "vehicle_registration": "KDK 575B",
+    "start_date": "2024-08-01",
+    "end_date": "2025-07-31",
+    "premium_amount": 50000,
+    "premium_paid": true,
+    "premium_due_date": "2024-08-15",
+    "premium_paid_date": "2024-08-10",
+    "status": "Cancelled",
+    "coverage_limits": {"third_party": 5000000},
+    "exclusions": ["Intentional damage", "War and terrorism", "Driving under influence", "Own damage", "Theft", "Fire"],
+    "excess_amount": 0
   }
 ]
