@@ -25,7 +25,7 @@ function initialState(): InvestigationState {
 export function useSSE(url: string | null, claimId?: string) {
   const [state, setState] = useState<InvestigationState>(initialState)
   const esRef = useRef<EventSource | null>(null)
-  const currentNodeRef = useRef<string | null>(null)
+  const nodeStackRef = useRef<string[]>([])
   const stateRef = useRef(state)
   stateRef.current = state
 
@@ -46,6 +46,7 @@ export function useSSE(url: string | null, claimId?: string) {
     if (storageKey) {
       sessionStorage.removeItem(storageKey)
     }
+    nodeStackRef.current = []
     setState(initialState())
   }, [storageKey])
 
@@ -82,19 +83,25 @@ export function useSSE(url: string | null, claimId?: string) {
           if (event === "node_start") {
             const name = data.node as string
             if (NODE_NAMES.includes(name)) {
-              currentNodeRef.current = name
+              nodeStackRef.current.push(name)
             }
             if (next.nodes[name]) {
               next.nodes[name].status = "running"
             }
           } else if (event === "node_end") {
             const name = data.node as string
+            if (NODE_NAMES.includes(name)) {
+              const idx = nodeStackRef.current.lastIndexOf(name)
+              if (idx >= 0) {
+                nodeStackRef.current.splice(idx, 1)
+              }
+            }
             if (next.nodes[name]) {
               next.nodes[name].status = "complete"
             }
           } else if (event === "tool_start") {
             const toolName = data.tool as string
-            const nodeName = (data.node as string) || currentNodeRef.current || ""
+            const nodeName = (data.node as string) || nodeStackRef.current[nodeStackRef.current.length - 1] || ""
             const tc: ToolCall = {
               tool: toolName,
               status: "running",
