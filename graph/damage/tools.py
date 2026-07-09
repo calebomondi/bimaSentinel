@@ -2,6 +2,7 @@ import json
 from langchain_core.tools import tool
 
 from graph.damage.repositories import GarageRepository, RepairCostRepository
+from graph.vision import analyze_image
 
 _garage_repo = GarageRepository()
 _repair_repo = RepairCostRepository()
@@ -147,6 +148,43 @@ def check_prior_damage(registration_number: str) -> str:
         "has_prior_unrepaired_damage": has_prior,
         "prior_damage_description": prior_description,
     })
+
+
+@tool
+def analyze_damage_photo(image_path: str, registration_number: str = "") -> str:
+    """Analyze a vehicle damage photo using computer vision to estimate severity and affected parts.
+
+    Parameters:
+        image_path: Absolute filesystem path to the uploaded damage photo.
+        registration_number: Vehicle registration number (for context, optional).
+    """
+    prompt = (
+        f"You are a vehicle damage assessment specialist. Analyze this damage photo "
+        f"for vehicle {registration_number}. Determine:\n"
+        f"1. Severity level (MINOR / MODERATE / SEVERE / TOTAL_LOSS)\n"
+        f"2. Which parts of the vehicle are damaged (e.g. bumper, hood, windshield, door, etc.)\n"
+        f"3. Estimated repair cost range in KES\n"
+        f"4. Is the vehicle likely drivable?\n"
+        f"Return a JSON object with keys: severity (str), affected_parts (list[str]), "
+        f"estimated_cost_min (float), estimated_cost_max (float), drivable (bool), "
+        f"damage_description (str)."
+    )
+    result = analyze_image(image_path, prompt)
+    try:
+        import json
+        parsed = json.loads(result)
+        if not isinstance(parsed, dict):
+            raise ValueError("not a dict")
+    except (json.JSONDecodeError, ValueError, TypeError):
+        result = json.dumps({
+            "severity": "UNKNOWN",
+            "affected_parts": [],
+            "estimated_cost_min": 0,
+            "estimated_cost_max": 0,
+            "drivable": False,
+            "damage_description": f"Vision analysis failed: {result[:200]}",
+        })
+    return result
 
 
 @tool

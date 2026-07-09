@@ -14,6 +14,7 @@ from graph.damage.tools import (
     get_garage_details,
     compare_garage_quotes,
     check_prior_damage,
+    analyze_damage_photo,
     calculate_damage_risk,
 )
 from graph.damage.risk import compute_risk_score, compute_confidence, build_findings_and_evidence
@@ -36,7 +37,8 @@ You must investigate the following areas systematically:
 4. **Garage details** — Get the assigned garage name, accreditation, location, and rating using `get_garage_details`.
 5. **Quote comparison** — Compare quotes from multiple garages if available using `compare_garage_quotes`.
 6. **Prior damage check** — Check for any prior unrepaired damage using `check_prior_damage`.
-7. **Final risk assessment** — After gathering all evidence, call `calculate_damage_risk` with ALL findings to obtain the risk score, risk level, and recommendation.
+7. **Vision Analysis** — If uploaded_document_paths are provided with damage photos, call `analyze_damage_photo` for each image to estimate severity and affected parts from the actual photo.
+8. **Final risk assessment** — After gathering all evidence, call `calculate_damage_risk` with ALL findings to obtain the risk score, risk level, and recommendation.
 
 Follow this order. Do not skip steps.
 Do not assume any information — rely exclusively on tool outputs.
@@ -52,6 +54,8 @@ class DamageAssessmentState(TypedDict):
     vehicle_registration: str
     market_value: float
     damage_description: str
+    uploaded_document_paths: list[str]
+    uploaded_document_types: list[str]
 
     messages: Annotated[list, operator.add]
 
@@ -88,6 +92,7 @@ _damage_tools = [
     get_garage_details,
     compare_garage_quotes,
     check_prior_damage,
+    analyze_damage_photo,
     calculate_damage_risk,
 ]
 
@@ -100,10 +105,17 @@ _damage_tool_map = {t.name: t for t in _damage_tools}
 
 
 def initialize(state: DamageAssessmentState) -> dict:
+    image_paths = state.get("uploaded_document_paths", [])
+    image_types = state.get("uploaded_document_types", [])
+    damage_photos = [p for p, t in zip(image_paths, image_types) if "damage" in t.lower()] if image_paths else []
+    vision_note = ""
+    if damage_photos:
+        vision_note = f"\n\nDamage photos uploaded — analyze them with `analyze_damage_photo`:\n" + "\n".join(f"  - {p}" for p in damage_photos)
+
     instruction = (
         f"Conduct a full damage assessment for vehicle **{state['vehicle_registration']}** "
         f"with market value KSh {state.get('market_value', 0):,.0f} and "
-        f"damage description: {state.get('damage_description', 'Not provided')}.\n\n"
+        f"damage description: {state.get('damage_description', 'Not provided')}.{vision_note}\n\n"
         f"Proceed step by step through all investigation areas."
     )
     return {

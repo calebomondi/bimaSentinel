@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from langchain_core.tools import tool
 
 from graph.document.repositories import DocumentTypeRepository
+from graph.vision import analyze_image
 
 _doc_repo = DocumentTypeRepository()
 
@@ -169,6 +170,45 @@ def identify_missing_documents(documents: str, claim_type: str = "motor_vehicle"
 # ---------------------------------------------------------------------------
 # Aggregate risk calculator
 # ---------------------------------------------------------------------------
+
+
+@tool
+def analyze_document_image(image_path: str, doc_type: str, customer_name: str) -> str:
+    """Analyze an uploaded document image using computer vision to verify authenticity and extract details.
+
+    Parameters:
+        image_path: Absolute filesystem path to the uploaded document image.
+        doc_type: Type of document (National ID, Police Abstract, P50 Form, KRA PIN Certificate, Driving License).
+        customer_name: The claimant's full name (for consistency checking).
+    """
+    prompt = (
+        f"You are a document verification specialist. Analyze this {doc_type} image "
+        f"for claimant '{customer_name}'. Determine:\n"
+        f"1. Is this a valid {doc_type} document?\n"
+        f"2. Does the name match '{customer_name}'?\n"
+        f"3. Are all required fields visible and complete?\n"
+        f"4. Any visible signs of tampering or forgery?\n"
+        f"Return a JSON object with keys: valid (bool), name_match (bool), "
+        f"extracted_name (str), completeness (str: complete/partial/missing), "
+        f"suspicious (bool), reason (str)."
+    )
+    result = analyze_image(image_path, prompt)
+    # Ensure we return parseable JSON
+    try:
+        import json
+        parsed = json.loads(result)
+        if not isinstance(parsed, dict):
+            raise ValueError("not a dict")
+    except (json.JSONDecodeError, ValueError, TypeError):
+        result = json.dumps({
+            "valid": False,
+            "name_match": False,
+            "extracted_name": "",
+            "completeness": "unknown",
+            "suspicious": True,
+            "reason": f"Vision analysis failed to return valid JSON: {result[:200]}",
+        })
+    return result
 
 
 @tool

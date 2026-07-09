@@ -12,6 +12,7 @@ from graph.document.tools import (
     check_document_expiry,
     check_claimant_name_consistency,
     identify_missing_documents,
+    analyze_document_image,
     calculate_document_risk,
 )
 from graph.document.risk import compute_risk_score, compute_confidence, build_findings_and_evidence
@@ -32,7 +33,8 @@ You must investigate the following areas systematically:
 2. **Document Expiry** — For Police Abstract and P50 Form, call `check_document_expiry` with the incident/issue date to ensure the document is within its valid age limit.
 3. **Name Consistency** — Call `check_claimant_name_consistency` with ALL submitted documents (pass as JSON string) to compare name fields across documents.
 4. **Missing Documents** — Call `identify_missing_documents` with the list of submitted documents and the claim type to determine which required documents are absent.
-5. **Final Risk Assessment** — After gathering all evidence, call `calculate_document_risk` with ALL findings to obtain the risk score, risk level, and recommendation.
+5. **Vision Analysis** — If uploaded_document_paths are provided, call `analyze_document_image` for each document image to verify its authenticity and extract details.
+6. **Final Risk Assessment** — After gathering all evidence, call `calculate_document_risk` with ALL findings to obtain the risk score, risk level, and recommendation.
 
 For each document submitted, extract key identifying fields:
 - National ID: id_number
@@ -56,6 +58,8 @@ class DocumentIntelligenceState(TypedDict):
     policy_number: str
     vehicle_registration: str
     documents_submitted: list
+    uploaded_document_paths: list[str]
+    uploaded_document_types: list[str]
 
     messages: Annotated[list, operator.add]
 
@@ -89,6 +93,7 @@ _document_tools = [
     check_document_expiry,
     check_claimant_name_consistency,
     identify_missing_documents,
+    analyze_document_image,
     calculate_document_risk,
 ]
 
@@ -103,11 +108,18 @@ _document_tool_map = {t.name: t for t in _document_tools}
 def initialize(state: DocumentIntelligenceState) -> dict:
     docs_preview = json.dumps(state.get("documents_submitted", []), indent=2)
     doc_types = [d.get("doc_type", "Unknown") for d in state.get("documents_submitted", [])]
+    image_paths = state.get("uploaded_document_paths", [])
+    image_types = state.get("uploaded_document_types", [])
+    vision_note = ""
+    if image_paths:
+        pairs = ", ".join(f"{t}: {p}" for t, p in zip(image_types, image_paths))
+        vision_note = f"\n\nUploaded document images available for vision analysis:\n{pairs}\nCall `analyze_document_image` for each image path."
+
     instruction = (
         f"Conduct a full document investigation for customer **{state['customer_id']}** "
         f"under policy **{state['policy_number']}** for vehicle **{state['vehicle_registration']}**.\n\n"
         f"Submitted documents ({len(doc_types)}): {', '.join(doc_types)}\n\n"
-        f"Full submitted data:\n{docs_preview}\n\n"
+        f"Full submitted data:\n{docs_preview}{vision_note}\n\n"
         f"Proceed step by step through all investigation areas."
     )
     return {
