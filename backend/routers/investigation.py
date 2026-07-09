@@ -4,7 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.db.database import get_db
-from backend.db.models import Claim
+from backend.db.models import Claim, Document
 from backend.services.agent_service import run_investigation
 
 router = APIRouter(prefix="/api/claims", tags=["investigation"])
@@ -32,6 +32,12 @@ async def stream_investigation(claim_id: str, db: AsyncSession = Depends(get_db)
     if not claim:
         raise HTTPException(status_code=404, detail="Claim not found")
 
+    # Load uploaded document paths
+    doc_result = await db.execute(
+        select(Document).where(Document.claim_id == claim_id)
+    )
+    docs = doc_result.scalars().all()
+
     claim_dict = {
         "id": claim.id,
         "vehicle_registration": claim.vehicle_registration,
@@ -45,6 +51,8 @@ async def stream_investigation(claim_id: str, db: AsyncSession = Depends(get_db)
         "customer_name": claim.customer_name or "",
         "customer_email": claim.customer_email or "",
         "customer_phone": claim.customer_phone or "",
+        "uploaded_document_paths": [d.stored_path for d in docs],
+        "uploaded_document_types": [d.doc_type for d in docs],
     }
 
     return StreamingResponse(
