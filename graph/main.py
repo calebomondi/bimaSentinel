@@ -51,6 +51,10 @@ class MainState(TypedDict):
     customer_email: str
     customer_phone: str
 
+    # --- Uploaded document paths (from backend storage) ---
+    uploaded_document_paths: list[str]
+    uploaded_document_types: list[str]
+
     # --- Accumulated across all sub-graphs ---
     findings: Annotated[list[str], operator.add]
     evidence: Annotated[list[dict], operator.add]
@@ -247,6 +251,8 @@ def run_document(state: MainState) -> dict:
             "policy_number": state["policy_number"],
             "vehicle_registration": state["vehicle_registration"],
             "documents_submitted": state.get("documents_submitted", []),
+            "uploaded_document_paths": state.get("uploaded_document_paths", []),
+            "uploaded_document_types": state.get("uploaded_document_types", []),
         },
         config={"recursion_limit": 50},
     )
@@ -279,6 +285,8 @@ def run_damage(state: MainState) -> dict:
             "vehicle_registration": state["vehicle_registration"],
             "market_value": state.get("market_value", 0.0),
             "damage_description": state.get("damage_description", ""),
+            "uploaded_document_paths": state.get("uploaded_document_paths", []),
+            "uploaded_document_types": state.get("uploaded_document_types", []),
         },
         config={"recursion_limit": 50},
     )
