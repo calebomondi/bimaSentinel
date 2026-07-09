@@ -1,3 +1,4 @@
+import { useRef, useEffect } from "react"
 import { BrainCircuit } from "lucide-react"
 
 interface LLMStreamPanelProps {
@@ -5,6 +6,14 @@ interface LLMStreamPanelProps {
 }
 
 export default function LLMStreamPanel({ tokens }: LLMStreamPanelProps) {
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+    }
+  }, [tokens])
+
   if (!tokens) return null
 
   return (
@@ -13,7 +22,10 @@ export default function LLMStreamPanel({ tokens }: LLMStreamPanelProps) {
         <BrainCircuit size={14} className="text-accent" />
         LLM Reasoning
       </div>
-      <div className="max-h-48 overflow-y-auto rounded bg-[#F8F7F4] p-3 font-mono text-xs leading-relaxed text-text-secondary whitespace-pre-wrap">
+      <div
+        ref={scrollRef}
+        className="max-h-48 overflow-y-auto rounded bg-[#F8F7F4] p-3 font-mono text-xs leading-relaxed text-text-secondary whitespace-pre-wrap"
+      >
         {tokens}
         <span className="ml-0.5 inline-block h-3.5 w-1.5 animate-pulse bg-accent" />
       </div>

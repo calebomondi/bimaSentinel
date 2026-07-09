@@ -31,19 +31,19 @@ export default function NodeCard({ node, isActive, onClick }: NodeCardProps) {
     <button
       onClick={onClick}
       className={cn(
-        "flex w-full flex-col items-center gap-1 rounded-lg border-2 px-4 py-3 text-center transition-all",
+        "flex w-full flex-col items-center gap-0.5 rounded-md border px-2.5 py-2 text-center transition-all",
         "hover:shadow-sm focus:outline-none focus:ring-2 focus:ring-primary-light/50",
         statusColor,
         isActive && "ring-2 ring-primary-light",
       )}
     >
-      <span className="font-display text-sm font-semibold leading-tight">
+      <span className="font-display text-xs font-semibold leading-tight">
         {nodeLabels[node.name] || node.name}
       </span>
       {node.level && (
         <span
           className={cn(
-            "rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider",
+            "rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider",
             node.level === "LOW" && "bg-positive/10 text-positive",
             node.level === "MEDIUM" && "bg-warning/10 text-warning",
             node.level === "HIGH" && "bg-orange-100 text-orange-700",
