@@ -1,4 +1,4 @@
-import type { ClaimCreate, ClaimResponse, ClaimSummary, DecisionBody } from "@/types/claim"
+import type { ClaimCreate, ClaimResponse, ClaimSummary, CustomerInfo, DecisionBody } from "@/types/claim"
 
 const BASE = "/api"
 
@@ -12,6 +12,10 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
     throw new Error(err.detail || `HTTP ${res.status}`)
   }
   return res.json()
+}
+
+export function lookupCustomer(customerId: string): Promise<CustomerInfo> {
+  return request(`/customers/${customerId}`)
 }
 
 export function createClaim(data: ClaimCreate): Promise<ClaimResponse> {
