@@ -4,9 +4,9 @@ from langchain_qwq import ChatQwen
 from graph.config import cfg
 from graph.logging import logger
 
-GOOGLE_MODELS = ["gemini-3.5-flash", "gemini-2.5-flash", "gemini-2.5-flash-lite"]
-GROQ_MODELS = ["llama-3.3-70b-versatile", "openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.6-27b", "qwen/qwen3-32b"]
-QWEN_MODELS = ["qwen3.7-plus","qwen3.7-max"]
+GOOGLE_MODELS = ["gemini-3.5-flash", "gemini-2.5-flash"]
+GROQ_MODELS = ["llama-3.3-70b-versatile"]
+QWEN_MODELS: list[str] = []
 
 def llm(provider: str = "gemini", model: str | None = None):
     if provider == "groq":
