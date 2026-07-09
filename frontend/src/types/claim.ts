@@ -88,6 +88,28 @@ export interface InvestigationState {
   recommendation: ClaimResponse | null
 }
 
+export interface CustomerInfo {
+  customer_id: string
+  full_name: string
+  phone: string
+  email: string
+  id_number: string
+  kyc_verified: boolean
+  vehicles: Array<{
+    registration: string
+    make: string
+    model: string
+    year: number
+  }>
+  policies: Array<{
+    policy_number: string
+    type: string
+    insurance_company: string
+    vehicle_registration: string
+    status: string
+  }>
+}
+
 export interface DecisionBody {
   decision: "APPROVE" | "REJECT" | "CONDITIONAL"
   notes: string
