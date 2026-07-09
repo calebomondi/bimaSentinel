@@ -5,7 +5,7 @@ from langgraph.graph import StateGraph, START, END
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 from langgraph.prebuilt import ToolNode
 
-from graph.llm import llm, GOOGLE_MODELS, GROQ_MODELS
+from graph.llm import llm, GOOGLE_MODELS, GROQ_MODELS, QWEN_MODELS
 from graph.document.state import DocumentOutputState
 from graph.document.tools import (
     validate_document_format,
@@ -69,7 +69,7 @@ class DocumentIntelligenceState(TypedDict):
     p50_form_valid: bool
     kra_pin_valid: bool
     driving_license_valid: bool
-    id_number: str
+    document_id_number: str
     claimant_name_consistent: bool
     all_docs_age_valid: bool
     expired_docs: list[str]
@@ -266,7 +266,7 @@ def _get_expired_docs(tool_messages: list) -> list[str]:
 def _extract_document_id(doc_type: str, documents: list) -> str:
     """Extract a relevant identifier for a document from the submitted documents list."""
     id_fields = {
-        "National ID": "id_number",
+        "National ID": "document_id_number",
         "Police Abstract": "ob_number",
         "P50 Form": "form_number",
         "KRA PIN Certificate": "pin",
@@ -306,7 +306,7 @@ def parse_output(state: DocumentIntelligenceState) -> dict:
     expired_docs = _get_expired_docs(tool_msgs)
 
     # 5. Extract ID number from submitted docs
-    id_number = _extract_document_id("National ID", documents)
+    document_id_number = _extract_document_id("National ID", documents)
 
     # 6. Try to get the calculated risk result from tool call
     risk_result = _get_calculated_risk(tool_msgs)
@@ -323,7 +323,7 @@ def parse_output(state: DocumentIntelligenceState) -> dict:
         "num_missing_docs": len(missing_docs),
         "field_inconsistencies_count": 0,
         "missing_docs": missing_docs,
-        "id_number": id_number,
+        "document_id_number": document_id_number,
     }
 
     if not risk_result:
@@ -365,7 +365,7 @@ def parse_output(state: DocumentIntelligenceState) -> dict:
     summary_prompt = "\n".join(lines)
 
     summary_text = ""
-    for provider, models in [("groq", GROQ_MODELS), ("gemini", GOOGLE_MODELS)]:
+    for provider, models in [ ("groq", GROQ_MODELS), ("gemini", GOOGLE_MODELS)]:
         for model in models:
             try:
                 _llm = llm(provider, model=model)
@@ -388,7 +388,7 @@ def parse_output(state: DocumentIntelligenceState) -> dict:
         "p50_form_valid": p50_valid if p50_valid is not None else False,
         "kra_pin_valid": kra_pin_valid if kra_pin_valid is not None else False,
         "driving_license_valid": license_valid if license_valid is not None else False,
-        "id_number": id_number,
+        "document_id_number": document_id_number,
         "claimant_name_consistent": name_consistent if name_consistent is not None else True,
         "all_docs_age_valid": docs_age_valid,
         "expired_docs": expired_docs,
