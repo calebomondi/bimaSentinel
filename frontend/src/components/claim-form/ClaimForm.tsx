@@ -56,6 +56,14 @@ export default function ClaimForm() {
     else setSelectedPolicy("")
   }
 
+  const allFieldsFilled =
+    selectedVehicle &&
+    selectedPolicy &&
+    form.police_report_number.trim() !== "" &&
+    form.incident_date !== "" &&
+    form.damage_description.trim() !== "" &&
+    form.claim_amount > 0
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!customer) return
@@ -167,7 +175,7 @@ export default function ClaimForm() {
         <h2 className="mb-4 font-display text-lg font-semibold">Vehicle & Policy</h2>
         <div className="grid grid-cols-2 gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-muted uppercase tracking-wider">Vehicle</span>
+            <span className="text-xs font-medium text-muted uppercase tracking-wider">Vehicle <span className="text-negative">*</span></span>
             <select
               value={selectedVehicle}
               onChange={(e) => handleVehicleChange(e.target.value)}
@@ -181,7 +189,7 @@ export default function ClaimForm() {
             </select>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-muted uppercase tracking-wider">Policy</span>
+            <span className="text-xs font-medium text-muted uppercase tracking-wider">Policy <span className="text-negative">*</span></span>
             <select
               value={selectedPolicy}
               onChange={(e) => setSelectedPolicy(e.target.value)}
@@ -204,42 +212,47 @@ export default function ClaimForm() {
         <h2 className="mb-4 font-display text-lg font-semibold">Incident</h2>
         <div className="grid grid-cols-2 gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-muted uppercase tracking-wider">Police Report No.</span>
+            <span className="text-xs font-medium text-muted uppercase tracking-wider">Police Report No. <span className="text-negative">*</span></span>
             <input
               type="text"
               value={form.police_report_number}
               onChange={(e) => setForm((p) => ({ ...p, police_report_number: e.target.value }))}
               placeholder="OB/XX/2024"
+              required
               className="rounded-md border border-border bg-[#F8F7F4] px-3 py-2 text-sm text-text outline-none focus:border-primary-light focus:ring-1 focus:ring-primary-light"
             />
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-muted uppercase tracking-wider">Incident Date</span>
+            <span className="text-xs font-medium text-muted uppercase tracking-wider">Incident Date <span className="text-negative">*</span></span>
             <input
               type="date"
               value={form.incident_date}
               onChange={(e) => setForm((p) => ({ ...p, incident_date: e.target.value }))}
+              required
               className="rounded-md border border-border bg-[#F8F7F4] px-3 py-2 text-sm text-text outline-none focus:border-primary-light focus:ring-1 focus:ring-primary-light"
             />
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-medium text-muted uppercase tracking-wider">Claim Amount (KES)</span>
+            <span className="text-xs font-medium text-muted uppercase tracking-wider">Claim Amount (KES) <span className="text-negative">*</span></span>
             <input
               type="number"
               value={form.claim_amount || ""}
               onChange={(e) => setForm((p) => ({ ...p, claim_amount: e.target.value ? Number(e.target.value) : 0 }))}
               placeholder="250,000"
+              required
+              min="1"
               className="rounded-md border border-border bg-[#F8F7F4] px-3 py-2 text-sm text-text outline-none focus:border-primary-light focus:ring-1 focus:ring-primary-light"
             />
           </label>
           <div />
           <div className="col-span-2">
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-medium text-muted uppercase tracking-wider">Damage Description</span>
+              <span className="text-xs font-medium text-muted uppercase tracking-wider">Damage Description <span className="text-negative">*</span></span>
               <textarea
                 value={form.damage_description}
                 onChange={(e) => setForm((p) => ({ ...p, damage_description: e.target.value }))}
                 placeholder="Describe the incident — what happened, when, where, and the extent of damage..."
+                required
                 className="w-full resize-none rounded-md border border-border bg-[#F8F7F4] p-3 text-sm text-text outline-none focus:border-primary-light focus:ring-1 focus:ring-primary-light"
                 rows={3}
               />
@@ -260,7 +273,7 @@ export default function ClaimForm() {
       {/* Submit */}
       <button
         type="submit"
-        disabled={submitting || !selectedVehicle || !selectedPolicy}
+        disabled={submitting || !allFieldsFilled}
         className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 font-display text-base font-semibold text-white transition-colors hover:bg-primary-light disabled:opacity-50"
       >
         {submitting ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
