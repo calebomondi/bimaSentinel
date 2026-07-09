@@ -22,21 +22,50 @@ function initialState(): InvestigationState {
   return { nodes, activeToolCall: null, llmTokens: "", complete: false, error: null, recommendation: null }
 }
 
-export function useSSE(url: string | null) {
+export function useSSE(url: string | null, claimId?: string) {
   const [state, setState] = useState<InvestigationState>(initialState)
   const esRef = useRef<EventSource | null>(null)
+  const currentNodeRef = useRef<string | null>(null)
   const stateRef = useRef(state)
   stateRef.current = state
+
+  const storageKey = claimId ? `investigation_state_${claimId}` : null
+
+  // Persist state to sessionStorage on every update
+  useEffect(() => {
+    if (storageKey && state.complete) {
+      sessionStorage.setItem(storageKey, JSON.stringify(state))
+    }
+  }, [state, storageKey])
 
   const reset = useCallback(() => {
     if (esRef.current) {
       esRef.current.close()
       esRef.current = null
     }
+    if (storageKey) {
+      sessionStorage.removeItem(storageKey)
+    }
     setState(initialState())
-  }, [])
+  }, [storageKey])
 
   useEffect(() => {
+    // Restore completed state from sessionStorage
+    if (storageKey) {
+      const saved = sessionStorage.getItem(storageKey)
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved) as InvestigationState
+          if (parsed.complete) {
+            setState(parsed)
+            return // skip SSE — already complete
+          }
+        } catch {
+          // ignore corrupt data
+        }
+      }
+    }
+
     if (!url) return
 
     const es = new EventSource(url)
@@ -52,6 +81,9 @@ export function useSSE(url: string | null) {
 
           if (event === "node_start") {
             const name = data.node as string
+            if (NODE_NAMES.includes(name)) {
+              currentNodeRef.current = name
+            }
             if (next.nodes[name]) {
               next.nodes[name].status = "running"
             }
@@ -61,10 +93,10 @@ export function useSSE(url: string | null) {
               next.nodes[name].status = "complete"
             }
           } else if (event === "tool_start") {
-            const name = data.tool as string
-            const nodeName = data.node as string
+            const toolName = data.tool as string
+            const nodeName = (data.node as string) || currentNodeRef.current || ""
             const tc: ToolCall = {
-              tool: name,
+              tool: toolName,
               status: "running",
               input: JSON.stringify(data.input, null, 2),
             }
@@ -73,9 +105,9 @@ export function useSSE(url: string | null) {
             }
             next.activeToolCall = tc
           } else if (event === "tool_end") {
-            const name = data.tool as string
+            const toolName = data.tool as string
             for (const n of Object.values(next.nodes)) {
-              const tc = n.toolCalls.find((t) => t.tool === name && t.status === "running")
+              const tc = n.toolCalls.find((t) => t.tool === toolName && t.status === "running")
               if (tc) {
                 tc.status = "complete"
                 tc.output = JSON.stringify(data.output, null, 2)
@@ -110,7 +142,7 @@ export function useSSE(url: string | null) {
       es.close()
       esRef.current = null
     }
-  }, [url])
+  }, [url, storageKey])
 
   return { state, reset }
 }
