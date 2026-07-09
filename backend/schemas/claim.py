@@ -1,6 +1,7 @@
+from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_serializer, field_validator
 
 
 class ClaimCreate(BaseModel):
@@ -47,6 +48,20 @@ class ClaimResponse(BaseModel):
 
     model_config = {"from_attributes": True}
 
+    @field_serializer("created_at", "updated_at")
+    @classmethod
+    def serialize_dt(cls, v: datetime | str | None) -> str:
+        if isinstance(v, datetime):
+            return v.isoformat()
+        return v or ""
+
+    @field_validator("created_at", "updated_at", mode="before")
+    @classmethod
+    def coerce_dt(cls, v: datetime | str | None) -> str:
+        if isinstance(v, datetime):
+            return v.isoformat()
+        return v or ""
+
 
 class ClaimListSummary(BaseModel):
     id: str
@@ -61,6 +76,20 @@ class ClaimListSummary(BaseModel):
     created_at: str
 
     model_config = {"from_attributes": True}
+
+    @field_serializer("created_at")
+    @classmethod
+    def serialize_dt(cls, v: datetime | str | None) -> str:
+        if isinstance(v, datetime):
+            return v.isoformat()
+        return v or ""
+
+    @field_validator("created_at", mode="before")
+    @classmethod
+    def coerce_dt(cls, v: datetime | str | None) -> str:
+        if isinstance(v, datetime):
+            return v.isoformat()
+        return v or ""
 
 
 class DecisionCreate(BaseModel):
