@@ -23,6 +23,8 @@ def _build_main_state(claim: dict) -> MainState:
         "customer_name": claim.get("customer_name", ""),
         "customer_email": claim.get("customer_email", ""),
         "customer_phone": claim.get("customer_phone", ""),
+        "uploaded_document_paths": claim.get("uploaded_document_paths", []),
+        "uploaded_document_types": claim.get("uploaded_document_types", []),
         # accumulators — LangGraph operator.add handles the rest
         "findings": [],
         "evidence": [],
